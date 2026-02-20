@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clips"
+version = "0.1.0"
+description = "Semi-autonomous TikTok content pipeline with human checkpoints"
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai",
+    "python-telegram-bot",
+    "sqlalchemy",
+    "apscheduler",
+    "moviepy",
+    "ffmpeg-python",
+    "pysubs2",
+    "python-dotenv",
+    "structlog",
+    "pydantic",
+    "pydantic-settings",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+]
+whisper = [
+    "openai-whisper",
+]
+
+[project.scripts]
+clips = "clips.main:main"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
